@@ -3,7 +3,7 @@
 // ----
 // This app will 
 // - Track user workout information: name, workout goals, workout preferences
-// - Store personal user data and workout infomation
+// - Store personal user data and workout information
 // - Display personalized messages depending on progress
 // - Use logic to assess if a user reached their goals
 // - Display a user summary stored in an object at the end of app use
@@ -13,6 +13,7 @@
 const readline = require('readline-sync');
 // Prompts the user to ask for their name//
 let userName = readline.question("\nThanks for signing up for this fitness app and for choosing a healthier lifestyle! What's your name? ");
+let userAge = parseInt(readline.question("\nHow old are you? "));
 
 // Using "Building Arrays" //
 //Workout options stored in an array//
@@ -48,7 +49,7 @@ let calorieOptions = {
 // Using "Control Structures and Logic" //
 // The app can use values like numbers and operations like comparisons to decide when to show a message //
 // App can use if/else statements to provide different outputs//
-let caloriesBurned = calorieOptions[selectedWorkout];;
+let caloriesBurned = calorieOptions[selectedWorkout];
 
 function logWorkout (caloriesBurned) {
     console.log("\nWorkout logged. Calories burned: ", caloriesBurned);
@@ -63,6 +64,7 @@ if (workouts[userChoiceIndex]) {
 } else { 
     console.log("You did not choose a workout."); //using if/else to choose provide different messages//
 }
+logWorkout(caloriesBurned);
 
 // Using "Creating and Using Objects" //
 // Using "Stringing Characters Together" and other features //
@@ -70,7 +72,7 @@ if (workouts[userChoiceIndex]) {
 let seeSummary = readline.question("Thanks for using this app, would you like to see your daily summary? (Answer yes or no): ")
 let user = {
     name: userName,
-    age: 25, //example age
+    age: userAge,
     todayWorkout: selectedWorkout
 };
 
